@@ -1,0 +1,237 @@
+
+
+/* ==== ESTILO GERAL === */
+body {
+    background: linear-gradient(180deg, #000 0%, #001f1f 100%);
+    color: #fff;
+    font-family: arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 15px;
+    padding-bottom: 60px;
+    transition: background-color 0.5s ease;
+}
+
+
+/* ==== CABEÇALHO === */
+header {
+    margin-top: 50px;
+}
+
+
+/* ==== LOGOS === */
+.logos {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo-item {
+    width: 55px;
+    height: 55px;
+    border-radius: 50px;
+    background-color: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #00ffff40;
+    box-shadow: 0 0 10px #00ffff20;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    position: relative;
+}
+
+.logo-item:hover {
+    transform: scale(1.15);
+    border-color: #00ffff;
+    box-shadow: 0 0 15px #00ffff60;
+}
+
+.logo-item img {
+    width: 28px;
+    height: 28px;
+    display: block;
+}
+
+
+/* ==== TOOLTIP === */
+.logo-item::after {
+    content: attr(data-nivel);
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 255, 255, 0.12);
+    color: #00ffff;
+    font-size: 0.3em;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid #00ffff;
+    box-shadow: 0 0 10px #00ffff20;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+
+/* ==== MOSTRA O TOOLTIP AO PASSAR O MOUSE === */
+.logo-item:hover::after{
+    opacity: 1;
+    transform: translateX(-50%) translateY(-5px);
+}
+
+
+/* ==== IMAGEM === */
+main img {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50px;
+    margin-top: 45px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    border: 1px solid #00ffff40;
+    box-shadow: 0 0 10px #00ffff20;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+main img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #00ffff50;
+    border-color: #00ffff;
+}
+
+
+/* ==== LINKS === */
+.links {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.links h2 {
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.links li {
+    width: 220px;
+}
+
+.links a {
+    display: block;
+    width: 100%;
+    background-color: #111;
+    color: #00ffff;
+    border: 1px solid #00ffff;
+    text-decoration: none;
+    padding: 12px 0;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+    font-weight: 500;
+}
+
+.links a:hover {
+    background-color: #00ffff;
+    color: #fff;
+    text-shadow: 0 0 5px rgba(0, 255, 255, 0.8);
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.7);
+}
+
+
+/* ==== CAIXA DE OBSERVAÇÃO === */
+.observacao {
+    position: fixed;
+    bottom: 60px;
+    right: 20px;
+    width: 280px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #00ffff40;
+    border-radius: 12px;
+    padding: 20px;
+    font-size: 0.9em;
+    color: #ccc;
+    line-height: 1.6;
+    text-align: left;
+    box-shadow: 0px 0px 10px #00ffff20;
+    transition: all 0.3s ease;
+}
+
+
+/* ==== ANIMAÇÃO NA CAIXA DE OBSERVAÇÃO === */
+@keyframes balanco {
+    0% { transform: rotate(0deg); }
+    20% { transform: rotate(3deg); }
+    40% { transform: rotate(-3deg); }
+    60% { transform: rotate(2deg); }
+    80% { transform: rotate(-2deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.observacao:hover {
+    animation: balanco 0.6s ease-in-out;
+}
+
+/* ==== RODAPÉ === */
+footer {
+    margin-top: 50px;
+    padding: 20px;
+    font-size: 14px;
+    color: #888;
+    text-align: center;
+    border-top: 1px solid #222;
+}
+
+footer p {
+    margin: 0;
+}
+
+
+/* ==== RESPONSIVIDADE === */
+@media (max-width: 800px) {
+    main img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .logo-item {
+        width: 45px;
+        height: 45px;
+    }
+
+    .links li {
+        width: 180px;
+    }
+
+    .observacao {
+        position: relative;
+        bottom: auto;
+        right: auto;
+        width: 90%;
+        margin: 40px auto 20px auto;
+        border-left: none;
+        border-top: 3px solid #00ffff;
+        text-align: center;
+        font-size: 13px;
+        box-shadow: none;
+    }
+}
